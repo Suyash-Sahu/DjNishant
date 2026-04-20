@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* NEON NIGHT STUDIO Color Palette — Warm Gold Theme */
+  
+  /* Backgrounds — layered depth system */
+  --bg:       #0C0C0E;   /* Page base — deepest black */
+  --bg-2:     #111116;   /* Section alternates, stats strip, cart panel */
+  --bg-3:     #16161C;   /* Image placeholders, input backgrounds */
+  --bg-card:  #1A1A22;   /* Track cards, info cards, filter inputs */
+
+  /* Borders */
+  --border:       rgba(255, 255, 255, 0.07);   /* Default — all cards, dividers */
+  --border-hover: rgba(255, 255, 255, 0.14);   /* Hover state borders */
+
+  /* Typography */
+  --text-primary:   #F0EEE8;   /* Headings, key content — warm white */
+  --text-secondary: #8A8A94;   /* Body text, descriptions */
+  --text-muted:     #4A4A56;   /* Labels, metadata, placeholders */
+
+  /* Accent — Warm Gold */
+  --accent:      #C8A97E;                    /* Primary accent — CTAs, highlights */
+  --accent-dim:  rgba(200, 169, 126, 0.12);  /* Accent button backgrounds */
+  --accent-dim2: rgba(200, 169, 126, 0.06);  /* Active filter pills */
+
+  /* Semantic */
+  --white: #F0EEE8;   /* Same as text-primary for clarity */
+  --red:   #C85959;   /* Remove buttons, error states */
+  --green: #5A8F6A;   /* Success states, on-sale badges, SSL icon */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-bg-3: var(--bg-3);
+  --color-bg-card: var(--bg-card);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-dim2: var(--accent-dim2);
+  --color-white: var(--white);
+  --color-red: var(--red);
+  --color-green: var(--green);
+  --font-heading: var(--font-syne);
+  --font-body: var(--font-dm-sans);
+  --font-mono: var(--font-dm-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* Text selection */
+::selection {
+  background: rgba(200, 169, 126, 0.3);
+  color: var(--text-primary);
+}
+
+
+
+/* Animation keyframes */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  51% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes eqAnim {
+  0%, 100% {
+    height: var(--min-h);
+  }
+  50% {
+    height: var(--max-h);
+  }
+}
+
+/* Vinyl animation */
+.vinyl-spin {
+  animation: spin 3s linear infinite;
+}
+
+.vinyl-spin.playing {
+  animation-play-state: running;
+}
+
+.vinyl-spin.paused {
+  animation-play-state: paused;
+}
+
+/* EQ bar styles */
+.eq-bar {
+  width: 4px;
+  background: var(--accent);
+  opacity: 0.25;
+  min-height: var(--min-h);
+  max-height: var(--max-h);
+  animation: eqAnim var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
